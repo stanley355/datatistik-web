@@ -1,20 +1,23 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Figtree, DM_Sans } from "next/font/google";
+import { Architects_Daughter, Courier_Prime, Noto_Serif } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
-const dmSansHeading = DM_Sans({subsets:['latin'],variable:'--font-heading'});
-
-const figtree = Figtree({subsets:['latin'],variable:'--font-sans'});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const fontSans = Architects_Daughter({
   subsets: ["latin"],
+  variable: "--font-sans",
+  weight: "400"
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const fontSerif = Noto_Serif({
   subsets: ["latin"],
+  variable: "--font-serif",
+});
+
+const fontMono = Courier_Prime({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  weight: "400"
 });
 
 export const metadata: Metadata = {
@@ -26,7 +29,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", figtree.variable, dmSansHeading.variable)}
+      className={cn("h-full antialiased ", fontSans.variable, fontSerif.variable, fontMono.variable,
+      )}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
