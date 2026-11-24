@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Architects_Daughter, Courier_Prime, Noto_Serif } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { ThemeProvider } from "@/components/theme-provider";
+import { Navbar } from "@/components/layout/navbar";
 
 const fontSans = Architects_Daughter({
   subsets: ["latin"],
@@ -29,10 +31,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn("h-full antialiased ", fontSans.variable, fontSerif.variable, fontMono.variable,
-      )}
+      suppressHydrationWarning
+      className={cn("h-full antialiased ", fontSans.variable, fontSerif.variable, fontMono.variable)}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <ThemeProvider
+                  attribute="class"
+                  defaultTheme="system"
+                  enableSystem
+                  disableTransitionOnChange
+                >
+                  <Navbar />
+                  {children}
+                </ThemeProvider>
+      </body>
     </html>
   );
 }
