@@ -1,0 +1,28 @@
+'use client'
+import { env } from "../env";
+import { AuthType } from "../types";
+
+const AUTH_URL = env.NEXT_PUBLIC_AUTH_URL + "/api/auth";
+
+const signUpEmail = async (email: string, password: string): Promise<{ token: string, user: AuthType.User} | undefined> => {
+  try {
+    const res =  await fetch(AUTH_URL + "/sign-up/email", {
+      method: "POST",
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        name: "",
+        email,
+        password,
+      })
+    })
+
+    return await res.json();
+  } catch (err) {
+    console.error(err)
+    return;
+  }
+}
+
+export { signUpEmail };

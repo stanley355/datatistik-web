@@ -15,9 +15,6 @@ export default function Page() {
               <CardDescription>
                 Enter your credential below to create your account
               </CardDescription>
-              <CardAction>
-                <Link href="/auth/signup" className={cn(buttonVariants({variant: "link"}))}>Sign In</Link>
-              </CardAction>
             </CardHeader>
             <CardContent>
               <SignupForm />
