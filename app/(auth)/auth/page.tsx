@@ -2,6 +2,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardAction }
 import { Button, buttonVariants } from "@/components/ui/button"
 import Link from "next/link"
 import { cn } from "cn"
+import { SigninForm } from "./_components"
 
 export default function Page() {
   return (
@@ -12,11 +13,9 @@ export default function Page() {
               <CardDescription>
                 Enter your email below to login to your account
               </CardDescription>
-              <CardAction>
-                <Link href="/auth/signup" className={cn(buttonVariants({variant: "link"}))}>Sign Up</Link>
-              </CardAction>
             </CardHeader>
             <CardContent>
+              <SigninForm />
             </CardContent>
           </Card>
     </main>

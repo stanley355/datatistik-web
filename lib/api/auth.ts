@@ -25,4 +25,25 @@ const signUpEmail = async (email: string, password: string): Promise<{ token: st
   }
 }
 
-export { signUpEmail };
+const signInEmail = async (email: string, password: string): Promise<{ token: string, user: AuthType.User} | undefined> => {
+  try {
+    const res =  await fetch(AUTH_URL + "/sign-in/email", {
+      method: "POST",
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        name: "",
+        email,
+        password,
+      })
+    })
+
+    return await res.json();
+  } catch (err) {
+    console.error(err)
+    return;
+  }
+}
+
+export { signUpEmail, signInEmail };

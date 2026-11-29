@@ -1,9 +1,6 @@
 
 
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardAction } from "@/components/ui/card"
-import { Button, buttonVariants } from "@/components/ui/button"
-import Link from "next/link"
-import { cn } from "cn"
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card"
 import { SignupForm } from "./_components"
 
 export default function Page() {
