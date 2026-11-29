@@ -34,25 +34,32 @@ export const SigninForm = () => {
 
   async function onSubmit(data: z.infer<typeof formSchema>) {
     try {
-      const signup = await authApi.signUpEmail(data.email, data.password);
-      if (signup?.user) {
-        router.push("/auth")
-        toast.add({ title: "Sign In Successful", description: "Please check your email for verification."})
-        return;
-      }
-
-      toast.add({ title: "Internal Server Error", description: "Please try again shortly."})
+//       const signup = await authApi.signUpEmail(data.email, data.password);
+//       if (signup?.user) {
+//         router.push("/auth");
+//         toast.add({
+//           title: "Sign In Successful",
+//           description: "Please check your email for verification.",
+//         });
+//         return;
+//       }
+//
+//       toast.add({
+//         title: "Internal Server Error",
+//         description: "Please try again shortly.",
+//       });
       return;
     } catch (err) {
-      console.error(err)
-      toast.add({ title: "Internal Server Error", description: "Please try again shortly."})
+      console.error(err);
+      toast.add({
+        title: "Internal Server Error",
+        description: "Please try again shortly.",
+      });
       return;
     }
   }
   return (
-    <form
-    onSubmit={form.handleSubmit(onSubmit)}
-    >
+    <form onSubmit={form.handleSubmit(onSubmit)}>
       <FieldGroup>
         <Controller
           name="email"
@@ -75,13 +82,21 @@ export const SigninForm = () => {
           control={form.control}
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor="form-rhf-demo-description">
-                Password
-              </FieldLabel>
+              <div className="flex items-center justify-between">
+                <FieldLabel htmlFor="form-rhf-demo-description">
+                  Password
+                </FieldLabel>
+                <Link
+                  href="/auth/forgot"
+                  className={cn(buttonVariants({ variant: "link" }), "underline")}
+                >
+                  Forgot Password
+                </Link>
+              </div>
               <Input
                 {...field}
                 aria-invalid={fieldState.invalid}
-                placeholder="******"
+                placeholder="********"
                 type="password"
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -91,7 +106,12 @@ export const SigninForm = () => {
         <Button type="submit" disabled={form.formState.isSubmitting}>
           {form.formState.isSubmitting ? "Loading..." : "Sign In"}
         </Button>
-        <Link href="/auth" className={cn(buttonVariants({ variant: "outline" }))}>New Sign Up</Link>
+        <Link
+          href="/auth/signup"
+          className={cn(buttonVariants({ variant: "outline" }))}
+        >
+          New Sign Up
+        </Link>
       </FieldGroup>
     </form>
   );

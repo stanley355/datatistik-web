@@ -1,23 +1,28 @@
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardAction } from "@/components/ui/card"
-import { Button, buttonVariants } from "@/components/ui/button"
-import Link from "next/link"
-import { cn } from "cn"
-import { SigninForm } from "./_components"
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardAction,
+} from "@/components/ui/card";
+import { SigninForm } from "./_components";
 
 export default function Page() {
   return (
     <main className="p-4">
       <Card className="w-full max-w-sm">
-            <CardHeader>
-              <CardTitle>Login to your account</CardTitle>
-              <CardDescription>
-                Enter your email below to login to your account
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <SigninForm />
-            </CardContent>
-          </Card>
+        <CardHeader>
+          <CardTitle>Login to your account</CardTitle>
+          <CardDescription>
+            Enter your email below to login to your account
+          </CardDescription>
+          <CardAction></CardAction>
+        </CardHeader>
+        <CardContent>
+          <SigninForm />
+        </CardContent>
+      </Card>
     </main>
-  )
+  );
 }

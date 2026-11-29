@@ -86,7 +86,7 @@ export const SignupForm = () => {
               <Input
                 {...field}
                 aria-invalid={fieldState.invalid}
-                placeholder="******"
+                placeholder="********"
                 type="password"
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -104,7 +104,7 @@ export const SignupForm = () => {
               <Input
                 {...field}
                 aria-invalid={fieldState.invalid}
-                placeholder="******"
+                placeholder="********"
                 type="password"
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
