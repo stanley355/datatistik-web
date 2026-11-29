@@ -46,4 +46,23 @@ const signInEmail = async (email: string, password: string): Promise<{ token: st
   }
 }
 
-export { signUpEmail, signInEmail };
+const requestPasswordReset = async (email: string): Promise<{ status: boolean, message: string} | undefined> => {
+  try {
+    const res =  await fetch(AUTH_URL + "/request-password-reset", {
+      method: "POST",
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        email,
+      })
+    })
+
+    return await res.json();
+  } catch (err) {
+    console.error(err)
+    return;
+  }
+}
+
+export { signUpEmail, signInEmail, requestPasswordReset };

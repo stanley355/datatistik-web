@@ -19,7 +19,6 @@ import z from "zod";
 const formSchema = z.object({
   email: z.email().min(1, "Email can't be empty."),
   password: z.string().min(8, "Minimum password is 8 characters"),
-  repassword: z.string().min(8, "Minimum password is 8 characters"),
 });
 
 export const SigninForm = () => {
