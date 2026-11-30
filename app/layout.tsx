@@ -7,9 +7,9 @@ import {
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/theme-provider";
-import { Navbar } from "@/components/layout/navbar";
 import { Toaster } from "@/components/ui/toast";
 import TanstackQueryProvider from "@/components/tanstack-query-provider";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const fontSans = Architects_Daughter({
   subsets: ["latin"],
@@ -39,27 +39,27 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       suppressHydrationWarning
       className={cn(
-        "h-full antialiased ",
+        "h-full antialiased",
         fontSans.variable,
         fontSerif.variable,
         fontMono.variable,
       )}
     >
-
-      <TanstackQueryProvider>
       <body className="min-h-full flex flex-col">
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="system"
-            enableSystem
-            disableTransitionOnChange
-          >
-            <Navbar />
-            {children}
-            <Toaster />
-          </ThemeProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <TanstackQueryProvider>
+            <TooltipProvider>
+              {children}
+              <Toaster />
+            </TooltipProvider>
+          </TanstackQueryProvider>
+        </ThemeProvider>
       </body>
-      </TanstackQueryProvider>
     </html>
   );
 }

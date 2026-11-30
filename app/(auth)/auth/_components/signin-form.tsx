@@ -43,7 +43,7 @@ export const SigninForm = () => {
         return;
       }
       if (signin?.user) {
-        router.push("/dashboard");
+        router.push("/dashboards");
         toast.add({
           title: "Sign In Successful",
           description: `Welcome ${signin.user.email}`,
