@@ -1,4 +1,3 @@
-'use client'
 import { env } from "../env";
 import { AuthType } from "../types";
 
@@ -119,4 +118,22 @@ const signOut= async (): Promise<{ success: boolean} | undefined> => {
   }
 }
 
-export { signUpEmail, signInEmail, requestPasswordReset, resetPassword, verifyEmail, signOut };
+const getSession = async (headers?: Record<string, string | null>): Promise<{ session: Record<string, string>, user: AuthType.User} | undefined> => {
+  try {
+    const res =  await fetch(AUTH_URL + "/get-session", {
+      method: "GET",
+      credentials: "include",
+      headers: {
+        'Content-Type': 'application/json',
+        ...headers,
+      },
+    })
+
+    return await res.json();
+  } catch (err) {
+    console.error(err)
+    return;
+  }
+}
+
+export { signUpEmail, signInEmail, requestPasswordReset, resetPassword, verifyEmail, signOut, getSession };
