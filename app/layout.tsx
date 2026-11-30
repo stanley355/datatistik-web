@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
-import { Architects_Daughter, Courier_Prime, Noto_Serif } from "next/font/google";
+import {
+  Architects_Daughter,
+  Courier_Prime,
+  Noto_Serif,
+} from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/layout/navbar";
-import { Toaster } from "@/components/ui/toast"
+import { Toaster } from "@/components/ui/toast";
+import TanstackQueryProvider from "@/components/tanstack-query-provider";
 
 const fontSans = Architects_Daughter({
   subsets: ["latin"],
   variable: "--font-sans",
-  weight: "400"
+  weight: "400",
 });
 
 const fontSerif = Noto_Serif({
@@ -20,7 +25,7 @@ const fontSerif = Noto_Serif({
 const fontMono = Courier_Prime({
   subsets: ["latin"],
   variable: "--font-mono",
-  weight: "400"
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -33,20 +38,28 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("h-full antialiased ", fontSans.variable, fontSerif.variable, fontMono.variable)}
+      className={cn(
+        "h-full antialiased ",
+        fontSans.variable,
+        fontSerif.variable,
+        fontMono.variable,
+      )}
     >
+
+      <TanstackQueryProvider>
       <body className="min-h-full flex flex-col">
-        <ThemeProvider
-                  attribute="class"
-                  defaultTheme="system"
-                  enableSystem
-                  disableTransitionOnChange
-                >
-                  <Navbar />
-                  {children}
-                  <Toaster  />
-                </ThemeProvider>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="system"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <Navbar />
+            {children}
+            <Toaster />
+          </ThemeProvider>
       </body>
+      </TanstackQueryProvider>
     </html>
   );
 }

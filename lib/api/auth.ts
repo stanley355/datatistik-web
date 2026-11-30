@@ -84,4 +84,19 @@ const resetPassword = async (newPassword: string, token: string): Promise<{ stat
   }
 }
 
-export { signUpEmail, signInEmail, requestPasswordReset, resetPassword };
+const verifyEmail= async (token: string): Promise<{ status: boolean, user: AuthType.User} | undefined> => {
+  try {
+    const res =  await fetch(AUTH_URL + "/verify-email?token=" + token, {
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    })
+
+    return await res.json();
+  } catch (err) {
+    console.error(err)
+    return;
+  }
+}
+
+export { signUpEmail, signInEmail, requestPasswordReset, resetPassword, verifyEmail };
