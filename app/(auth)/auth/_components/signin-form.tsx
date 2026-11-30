@@ -33,21 +33,23 @@ export const SigninForm = () => {
 
   async function onSubmit(data: z.infer<typeof formSchema>) {
     try {
-//       const signup = await authApi.signUpEmail(data.email, data.password);
-//       if (signup?.user) {
-//         router.push("/auth");
-//         toast.add({
-//           title: "Sign In Successful",
-//           description: "Please check your email for verification.",
-//         });
-//         return;
-//       }
-//
-//       toast.add({
-//         title: "Internal Server Error",
-//         description: "Please try again shortly.",
-//       });
-      return;
+      const signin = await authApi.signInEmail(data.email, data.password);
+      if (signin?.code === "INVALID_EMAIL_OR_PASSWORD") {
+        toast.add({title: signin.message, description: "Please check your credentials"})
+        return;
+      }
+      if (signin?.code === "EMAIL_NOT_VERIFIED") {
+        toast.add({title: signin.message, description: "Please check your email for verification"})
+        return;
+      }
+      if (signin?.user) {
+        router.push("/dashboard");
+        toast.add({
+          title: "Sign In Successful",
+          description: `Welcome ${signin.user.email}`,
+        });
+        return;
+      }
     } catch (err) {
       console.error(err);
       toast.add({

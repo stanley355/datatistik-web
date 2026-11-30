@@ -25,7 +25,7 @@ const signUpEmail = async (email: string, password: string): Promise<{ token: st
   }
 }
 
-const signInEmail = async (email: string, password: string): Promise<{ token: string, user: AuthType.User} | undefined> => {
+const signInEmail = async (email: string, password: string): Promise<{ token: string, user: AuthType.User, message: string, code?: string} | undefined> => {
   try {
     const res =  await fetch(AUTH_URL + "/sign-in/email", {
       method: "POST",
