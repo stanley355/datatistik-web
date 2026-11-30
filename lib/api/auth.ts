@@ -29,6 +29,7 @@ const signInEmail = async (email: string, password: string): Promise<{ token: st
   try {
     const res =  await fetch(AUTH_URL + "/sign-in/email", {
       method: "POST",
+      credentials: "include",
       headers: {
         'Content-Type': 'application/json',
       },
@@ -99,4 +100,23 @@ const verifyEmail= async (token: string): Promise<{ status: boolean, user: AuthT
   }
 }
 
-export { signUpEmail, signInEmail, requestPasswordReset, resetPassword, verifyEmail };
+
+const signOut= async (): Promise<{ success: boolean} | undefined> => {
+  try {
+    const res =  await fetch(AUTH_URL + "/sign-in/email", {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({})
+    })
+
+    return await res.json();
+  } catch (err) {
+    console.error(err)
+    return;
+  }
+}
+
+export { signUpEmail, signInEmail, requestPasswordReset, resetPassword, verifyEmail, signOut };

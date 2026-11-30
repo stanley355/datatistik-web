@@ -10,29 +10,24 @@ import Link from "next/link";
 import { cn } from "cn";
 import { buttonVariants } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
-import { authApi } from "@/lib/api";
 import { Skeleton } from "@/components/ui/skeleton";
+import { authHooks } from "@/hooks";
 
 type VerifyCardProps = {
   token: string;
 };
 
 export const VerifyCard = ({ token }: VerifyCardProps) => {
-  const { data, isLoading } = useQuery({
-    queryKey: ["verify-email"],
-    queryFn: async () => {
-      return await authApi.verifyEmail(token);
-    },
-  });
+  const verifyEmail = useQuery(authHooks.verifyEmailQuery(token));
   return (
     <Card className="w-full max-w-sm">
       <CardHeader>
-        <CardTitle>{isLoading ? "Verifying..." : "Verify Email"}</CardTitle>
-        {isLoading ? (
+        <CardTitle>{verifyEmail.isLoading ? "Verifying..." : "Verify Email"}</CardTitle>
+        {verifyEmail.isLoading ? (
           <Skeleton className="w-full h-8" />
         ) : (
           <CardDescription>
-            {data?.status
+            {verifyEmail.data?.status
               ? "Verify email success, please login to continue."
               : "Verify email failed, please relogin to continue."}
           </CardDescription>
