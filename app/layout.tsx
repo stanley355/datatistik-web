@@ -6,7 +6,6 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/toast";
 import TanstackQueryProvider from "@/components/tanstack-query-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -46,19 +45,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       )}
     >
       <body className="min-h-full flex flex-col">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
           <TanstackQueryProvider>
             <TooltipProvider>
               {children}
               <Toaster />
             </TooltipProvider>
           </TanstackQueryProvider>
-        </ThemeProvider>
       </body>
     </html>
   );

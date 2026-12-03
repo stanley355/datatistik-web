@@ -1,5 +1,5 @@
 import { authApi } from "@/lib/api";
-import { queryOptions, UseQueryOptions } from "@tanstack/react-query";
+import { MutationOptions, mutationOptions, queryOptions, UseQueryOptions } from "@tanstack/react-query";
 
 const verifyEmailQuery = (token: string, options?: Partial<UseQueryOptions<Awaited<ReturnType<typeof authApi.verifyEmail>>>>) => {
   return queryOptions({
@@ -9,4 +9,12 @@ const verifyEmailQuery = (token: string, options?: Partial<UseQueryOptions<Await
   })
 }
 
-export {verifyEmailQuery}
+const signOutMutation = (options?: MutationOptions<Awaited<ReturnType<typeof authApi.signOut>>>) => {
+  return mutationOptions({
+    ...options,
+    mutationFn: () => authApi.signOut()
+  })
+}
+
+
+export {verifyEmailQuery, signOutMutation}

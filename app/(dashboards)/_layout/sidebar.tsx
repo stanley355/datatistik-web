@@ -1,4 +1,3 @@
-import { ModeToggle } from "@/components/mode-toggle";
 import {
   Sidebar,
   SidebarContent,
@@ -9,6 +8,7 @@ import {
 } from "@/components/ui/sidebar";
 import { IconKey } from "@tabler/icons-react";
 import Link from "next/link";
+import { LogoutButton } from "./logout-button";
 
 export const DashboardSidebar = () => {
   return (
@@ -26,7 +26,7 @@ export const DashboardSidebar = () => {
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-            <ModeToggle />
+            <LogoutButton />
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>

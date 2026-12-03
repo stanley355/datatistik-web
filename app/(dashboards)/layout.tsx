@@ -9,7 +9,7 @@ export default function DashboardLayout({ children }: DashboardLayoutProps){
   return (
     <SidebarProvider>
       <DashboardSidebar />
-        <SidebarTrigger />
+        {/*<SidebarTrigger />*/}
         {children}
     </SidebarProvider>
   )
