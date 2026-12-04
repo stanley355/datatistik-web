@@ -79,4 +79,25 @@ const listApiKey = async (
   }
 };
 
-export { createApiKey, listApiKey };
+
+const deleteApiKey= async (
+  keyId: string
+): Promise<{success: true, message: string} | undefined> => {
+  try {
+    const res = await fetch(AUTH_URL + "/api-key/delete", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "include",
+      body: JSON.stringify({keyId})
+    });
+
+    return await res.json();
+  } catch (err) {
+    console.error(err);
+    return;
+  }
+};
+
+export { createApiKey, listApiKey, deleteApiKey };

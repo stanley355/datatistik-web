@@ -31,4 +31,16 @@ const listApiKeyQuery = (
   });
 };
 
-export { createApiKeyMutation, listApiKeyQuery };
+const deleteApiKeyMutation = (
+  keyId: string,
+  options?: Partial<
+    MutationOptions<Awaited<ReturnType<typeof apiKey.deleteApiKey>>>
+  >,
+) => {
+  return mutationOptions({
+    ...options,
+    mutationFn: () => apiKey.deleteApiKey(keyId),
+  });
+};
+
+export { createApiKeyMutation, listApiKeyQuery, deleteApiKeyMutation };
